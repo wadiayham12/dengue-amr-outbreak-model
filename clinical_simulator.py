@@ -77,7 +77,10 @@ class ClinicalSimulator:
         empiric_misuse_rate = 0.529 
         no_coinfection_fraction = 0.765 
         
-        misused_cases = dengue_cases * empiric_misuse_rate * no_coinfection_fraction
+        # Scale empiric antibiotic misuse by diagnostic uncertainty (normalized around 0.60 baseline)
+uncertainty_factor = 0.5 + (0.833333 * np.clip(diagnostic_uncertainty, 0.0, 1.0))
+misused_cases = dengue_cases * empiric_misuse_rate * no_coinfection_fraction * uncertainty_factor
+
         
         # Base resistance mutation multiplier (Selection Pressure Beta Coefficient)
         # Driven by the volume of broad-spectrum 3rd-gen cephalosporins introduced (Ref [3])
